@@ -75,6 +75,37 @@ body {
   overflow: auto;
 }
 
+.sidebar-head {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(5px);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.5rem;
+  z-index: 3;
+}
+
+.search {
+  width: 100%;
+  padding: 0.62rem 0.72rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font: inherit;
+  color: var(--ink);
+  outline: none;
+}
+
+.search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 138, 188, 0.15);
+}
+
+.count {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .group {
   margin-bottom: 0.8rem;
 }
@@ -165,6 +196,10 @@ body {
 .block code {
   margin: 0;
   line-height: 1.6;
+}
+
+.block p {
+  white-space: pre-wrap;
 }
 
 .invoke {

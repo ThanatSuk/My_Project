@@ -1,355 +1,419 @@
-const groups = [
+const skills = [
   {
-    name: "System Skills",
-    items: [
-      {
-        name: "create-statusline",
-        description: "Builds concise statusline output for Codex sessions.",
-        invoke:
-          "Ask Codex: Use the create-statusline skill to generate a statusline for this task."
-      },
-      {
-        name: "imagegen",
-        description: "Generates or edits raster images for mockups and visual assets.",
-        invoke: "Ask Codex: Use imagegen to create an image for [your concept]."
-      },
-      {
-        name: "openai-docs",
-        description: "Provides OpenAI product and API guidance from official docs.",
-        invoke: "Ask Codex: Use openai-docs to verify the latest official guidance."
-      },
-      {
-        name: "review-agent",
-        description: "Supports review workflows and structured review output.",
-        invoke: "Ask Codex: Use review-agent to review this change set."
-      },
-      {
-        name: "skill-creator",
-        description: "Creates or updates Codex skills with proper instruction scope.",
-        invoke: "Ask Codex: Use skill-creator to build a new custom skill for [task]."
-      },
-      {
-        name: "skill-installer",
-        description: "Installs skills from curated sources or GitHub paths.",
-        invoke: "Ask Codex: Use skill-installer to install [skill-name]."
-      }
-    ]
+    "name": "aspnet-core",
+    "description": "Build, review, refactor, or architect ASP.NET Core web applications using current official guidance for .NET web development. Use when working on Blazor Web Apps, Razor Pages, MVC, Minimal APIs, controller-based Web APIs, SignalR, gRPC, middleware, dependency injection, configuration, authentication, authorization, testing, performance, deployment, or ASP.NET Core upgrades.",
+    "meaning": "สกิลสำหรับพัฒนา ปรับปรุง และตรวจทานแอป ASP.NET Core ตามแนวทางทางการล่าสุดของ .NET ครอบคลุมทั้ง Web UI, API, ความปลอดภัย ประสิทธิภาพ และการ deploy.",
+    "example": "$aspnet-core scaffold a minimal API with JWT auth",
+    "category": "Codex Skills"
   },
   {
-    name: "Codex Skills",
-    items: [
-      {
-        name: "aspnet-core",
-        description: "Build and maintain ASP.NET Core web applications.",
-        invoke: "Ask Codex: Use aspnet-core to scaffold a minimal API with auth."
-      },
-      {
-        name: "chatgpt-apps",
-        description: "Build Apps SDK projects with MCP server and UI widgets.",
-        invoke: "Ask Codex: Use chatgpt-apps to scaffold an Apps SDK project."
-      },
-      {
-        name: "cli-creator",
-        description: "Creates composable CLIs from API specs, docs, or scripts.",
-        invoke: "Ask Codex: Use cli-creator to build a CLI for this API."
-      },
-      {
-        name: "cloudflare-deploy",
-        description: "Deploys apps to Cloudflare Workers and Pages.",
-        invoke: "Ask Codex: Use cloudflare-deploy to publish this site."
-      },
-      {
-        name: "define-goal",
-        description: "Turns broad requests into concrete measurable goals.",
-        invoke: "Ask Codex: Use define-goal to formalize success criteria."
-      },
-      {
-        name: "figma",
-        description: "Connects to Figma MCP for design context and implementation.",
-        invoke: "Ask Codex: Use figma to extract component details from this Figma URL."
-      },
-      {
-        name: "figma-code-connect-components",
-        description: "Maps Figma components to code components with Code Connect.",
-        invoke:
-          "Ask Codex: Use figma-code-connect-components to link design components to React code."
-      },
-      {
-        name: "figma-create-design-system-rules",
-        description: "Generates project-specific design system rules from Figma.",
-        invoke:
-          "Ask Codex: Use figma-create-design-system-rules for this codebase."
-      },
-      {
-        name: "figma-create-new-file",
-        description: "Creates a new blank Figma or FigJam file.",
-        invoke: "Ask Codex: Use figma-create-new-file to create a new design file."
-      },
-      {
-        name: "figma-generate-design",
-        description: "Builds full page designs in Figma from code or description.",
-        invoke: "Ask Codex: Use figma-generate-design to create a landing page in Figma."
-      },
-      {
-        name: "figma-generate-library",
-        description: "Creates or updates a full design system library in Figma.",
-        invoke: "Ask Codex: Use figma-generate-library for a tokenized UI library."
-      },
-      {
-        name: "figma-implement-design",
-        description: "Transforms Figma designs into production-ready code.",
-        invoke: "Ask Codex: Use figma-implement-design for this component screen."
-      },
-      {
-        name: "figma-use",
-        description: "Required helper for Figma write actions via Plugin API.",
-        invoke: "Ask Codex: Use figma-use before any Figma canvas write operation."
-      },
-      {
-        name: "gh-address-comments",
-        description: "Resolves PR review comments using GitHub CLI.",
-        invoke: "Ask Codex: Use gh-address-comments to handle all open PR feedback."
-      },
-      {
-        name: "gh-fix-ci",
-        description: "Investigates and fixes failing GitHub Actions checks.",
-        invoke: "Ask Codex: Use gh-fix-ci to analyze and fix this failing workflow."
-      },
-      {
-        name: "hatch-pet",
-        description: "Creates and validates animated Codex pet spritesheets.",
-        invoke: "Ask Codex: Use hatch-pet to generate a custom animated mascot."
-      },
-      {
-        name: "jupyter-notebook",
-        description: "Scaffolds and edits Jupyter notebooks for experiments.",
-        invoke: "Ask Codex: Use jupyter-notebook to create a data analysis notebook."
-      },
-      {
-        name: "linear",
-        description: "Reads and updates Linear issues and project workflows.",
-        invoke: "Ask Codex: Use linear to create and update a ticket for this task."
-      },
-      {
-        name: "migrate-to-codex",
-        description: "Migrates legacy instructions, skills, and configs to Codex format.",
-        invoke: "Ask Codex: Use migrate-to-codex to migrate existing agent configs."
-      },
-      {
-        name: "netlify-deploy",
-        description: "Deploys and manages web projects on Netlify.",
-        invoke: "Ask Codex: Use netlify-deploy to publish this static site."
-      },
-      {
-        name: "notion-knowledge-capture",
-        description: "Turns conversations into structured Notion knowledge pages.",
-        invoke:
-          "Ask Codex: Use notion-knowledge-capture to document today's decisions."
-      },
-      {
-        name: "notion-meeting-intelligence",
-        description: "Prepares meeting agendas and pre-read material using Notion context.",
-        invoke:
-          "Ask Codex: Use notion-meeting-intelligence to prepare tomorrow's team meeting."
-      },
-      {
-        name: "notion-research-documentation",
-        description: "Researches across Notion and writes structured documentation.",
-        invoke:
-          "Ask Codex: Use notion-research-documentation to produce a comparative brief."
-      },
-      {
-        name: "notion-spec-to-implementation",
-        description: "Converts Notion specs into implementation plans and tasks.",
-        invoke:
-          "Ask Codex: Use notion-spec-to-implementation to break this PRD into tasks."
-      },
-      {
-        name: "pdf",
-        description: "Reads, creates, and verifies PDFs with layout-aware workflows.",
-        invoke: "Ask Codex: Use pdf to extract and summarize this report."
-      },
-      {
-        name: "playwright",
-        description: "Automates browser workflows for testing and scraping.",
-        invoke: "Ask Codex: Use playwright to run end-to-end checks on this page."
-      },
-      {
-        name: "playwright-interactive",
-        description: "Provides persistent interactive browser debugging sessions.",
-        invoke:
-          "Ask Codex: Use playwright-interactive to debug the UI flow in real time."
-      },
-      {
-        name: "render-deploy",
-        description: "Deploys applications to Render with blueprint generation.",
-        invoke: "Ask Codex: Use render-deploy to deploy this app to Render."
-      },
-      {
-        name: "screenshot",
-        description: "Captures desktop screenshots from specified windows or regions.",
-        invoke: "Ask Codex: Use screenshot to capture the current app window."
-      },
-      {
-        name: "security-best-practices",
-        description: "Runs secure-by-default reviews for supported languages.",
-        invoke:
-          "Ask Codex: Use security-best-practices to review this TypeScript service."
-      },
-      {
-        name: "security-ownership-map",
-        description: "Builds security ownership maps and bus-factor analysis from git history.",
-        invoke:
-          "Ask Codex: Use security-ownership-map to map risky code ownership."
-      },
-      {
-        name: "security-threat-model",
-        description: "Produces repository-grounded threat models and mitigations.",
-        invoke:
-          "Ask Codex: Use security-threat-model for this repository architecture."
-      },
-      {
-        name: "sentry",
-        description: "Reads Sentry issues and health signals via CLI.",
-        invoke: "Ask Codex: Use sentry to summarize recent production errors."
-      },
-      {
-        name: "speech",
-        description: "Generates text-to-speech audio using the OpenAI Audio API.",
-        invoke: "Ask Codex: Use speech to create voiceover from this script."
-      },
-      {
-        name: "transcribe",
-        description: "Transcribes audio with optional speaker labeling.",
-        invoke: "Ask Codex: Use transcribe for this meeting recording."
-      },
-      {
-        name: "vercel-deploy",
-        description: "Deploys projects and previews on Vercel.",
-        invoke: "Ask Codex: Use vercel-deploy to deploy this web app."
-      },
-      {
-        name: "winui-app",
-        description: "Builds and maintains modern WinUI 3 desktop applications.",
-        invoke: "Ask Codex: Use winui-app to scaffold a WinUI 3 starter project."
-      },
-      {
-        name: "yeet",
-        description: "Stages, commits, pushes, and opens a PR in one flow.",
-        invoke: "Ask Codex: Use yeet to publish this branch and open a PR."
-      }
-    ]
+    "name": "chatgpt-apps",
+    "description": "Build, scaffold, refactor, and troubleshoot ChatGPT Apps SDK applications that combine an MCP server and widget UI. Use when Codex needs to design tools, register UI resources, wire the MCP Apps bridge or ChatGPT compatibility APIs, apply Apps SDK metadata or CSP or domain settings, or produce a docs-aligned project scaffold. Prefer a docs-first workflow by invoking the openai-docs skill or OpenAI developer docs MCP tools before generating code.",
+    "meaning": "สกิลสำหรับสร้างและแก้ปัญหาแอป ChatGPT Apps SDK ที่เชื่อม MCP server กับ widget UI โดยเน้น workflow ที่อิงเอกสารทางการก่อนเขียนโค้ด.",
+    "example": "$chatgpt-apps scaffold an app with MCP server and widget UI",
+    "category": "Codex Skills"
   },
   {
-    name: "User-Created Skills",
-    items: [
-      {
-        name: "tc-codereview",
-        description: "Oracle EBS code review using Tcenter standards and checklists.",
-        invoke: "Ask Codex: Use tc-codereview to review this package."
-      },
-      {
-        name: "tc-efd-data-flow",
-        description: "Creates Mermaid data-flow diagrams from .doc and .docx specifications.",
-        invoke: "Ask Codex: Use tc-efd-data-flow for this specification document."
-      },
-      {
-        name: "tc-plsql-data-flow",
-        description: "Builds concise Mermaid TD data-flow diagrams from PL/SQL source.",
-        invoke: "Ask Codex: Use tc-plsql-data-flow for this package body."
-      },
-      {
-        name: "tc-plsql-er-diagram",
-        description: "Generates Mermaid ER diagrams from PL/SQL and table metadata.",
-        invoke: "Ask Codex: Use tc-plsql-er-diagram for these Oracle tables."
-      },
-      {
-        name: "tc-plsql-formatting",
-        description: "Formats PL/SQL source files to the required coding style.",
-        invoke: "Ask Codex: Use tc-plsql-formatting to reformat this package."
-      },
-      {
-        name: "tc-plsql-object-list",
-        description: "Extracts and organizes Oracle object inventories from source files.",
-        invoke: "Ask Codex: Use tc-plsql-object-list to list objects in this script set."
-      },
-      {
-        name: "tc-plsql-program-logic",
-        description: "Analyzes and explains PL/SQL program logic step by step.",
-        invoke: "Ask Codex: Use tc-plsql-program-logic to explain this procedure."
-      },
-      {
-        name: "youtube-download-mp4",
-        description: "Downloads YouTube videos and merges output into MP4 files.",
-        invoke: "Ask Codex: Use youtube-download-mp4 to save this video as MP4."
-      }
-    ]
+    "name": "cli-creator",
+    "description": "Build a composable CLI for Codex from API docs, an OpenAPI spec, existing curl examples, an SDK, a web app, an admin tool, or a local script. Use when the user wants Codex to create a command-line tool that can run from any repo, expose composable read/write commands, return stable JSON, manage auth, and pair with a companion skill.",
+    "meaning": "สกิลสำหรับสร้าง CLI ที่ประกอบคำสั่งได้จากเอกสาร API/OpenAPI/SDK หรือสคริปต์เดิม พร้อมรองรับ auth, JSON ที่เสถียร และใช้งานข้าม repo ได้.",
+    "example": "$cli-creator create a CLI from this OpenAPI spec",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "cloudflare-deploy",
+    "description": "Deploy applications and infrastructure to Cloudflare using Workers, Pages, and related platform services. Use when the user asks to deploy, host, publish, or set up a project on Cloudflare.",
+    "meaning": "สกิลสำหรับ deploy และโฮสต์แอปบน Cloudflare (เช่น Workers และ Pages) เมื่อผู้ใช้ต้องการนำโปรเจกต์ขึ้นใช้งานจริง.",
+    "example": "$cloudflare-deploy deploy this project to Cloudflare Pages",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "define-goal",
+    "description": "Help the user define a concrete, measurable goal before starting work, especially when they ask to use the goal tool, create a goal, set an objective, clarify success criteria, or turn a fuzzy intention into a quantitative outcome. Use this skill for goal creation and goal refinement only; it does not manage durable snapshots, decision logs, or long-running execution artifacts.",
+    "meaning": "สกิลช่วยนิยามเป้าหมายให้ชัด วัดผลได้ และมีเกณฑ์สำเร็จก่อนเริ่มงาน เหมาะกับงานที่โจทย์ยังกว้างหรือคลุมเครือ.",
+    "example": "$define-goal create measurable success criteria for this task",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "figma",
+    "description": "Use the Figma MCP server to fetch design context, screenshots, variables, and assets from Figma, and to translate Figma nodes into production code. Trigger when a task involves Figma URLs, node IDs, design-to-code implementation, or Figma MCP setup and troubleshooting.",
+    "meaning": "สกิลเชื่อม Figma MCP เพื่อดึงข้อมูลดีไซน์ ตัวแปร ภาพ และแปลง node ใน Figma ไปเป็นโค้ดที่นำไปใช้ได้จริง.",
+    "example": "$figma fetch components and tokens from this Figma URL",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "figma-code-connect-components",
+    "description": "Connects Figma design components to code components using Code Connect mapping tools. Use when user says \"code connect\", \"connect this component to code\", \"map this component\", \"link component to code\", \"create code connect mapping\", or wants to establish mappings between Figma designs and code implementations. For canvas writes via `use_figma`, use `figma-use`.",
+    "meaning": "สกิลสำหรับแมปคอมโพเนนต์ใน Figma กับคอมโพเนนต์ในโค้ดด้วย Code Connect เพื่อให้ดีไซน์และโค้ดอ้างอิงกันได้ถูกต้อง.",
+    "example": "$figma-code-connect-components map Figma Button to React Button",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "figma-create-design-system-rules",
+    "description": "Generates custom design system rules for the user's codebase. Use when user says \"create design system rules\", \"generate rules for my project\", \"set up design rules\", \"customize design system guidelines\", or wants to establish project-specific conventions for Figma-to-code workflows. Requires Figma MCP server connection.",
+    "meaning": "สกิลสำหรับสร้างกฎ Design System เฉพาะโปรเจกต์จากบริบทโค้ดและ Figma เพื่อกำหนดมาตรฐานการออกแบบให้ทีมใช้งานร่วมกัน.",
+    "example": "$figma-create-design-system-rules generate rules for this codebase",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "figma-create-new-file",
+    "description": "Create a new blank Figma file. Use when the user wants to create a new Figma design or FigJam file, or when you need a new file before calling use_figma. Handles plan resolution via whoami if needed. Usage — /figma-create-new-file [editorType] [fileName] (e.g. /figma-create-new-file figjam My Whiteboard)",
+    "meaning": "สกิลสำหรับสร้างไฟล์ Figma หรือ FigJam ใหม่อย่างรวดเร็ว ใช้เมื่อเริ่มงานดีไซน์ใหม่หรือต้องมีไฟล์ก่อนทำขั้นตอนอื่น.",
+    "example": "$figma-create-new-file figma My New Design File",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "figma-generate-design",
+    "description": "Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create in Figma from code', 'push page to Figma', 'take this app/page and build it in Figma', 'create a screen', 'build a landing page in Figma', 'update the Figma screen to match code'. This is the preferred workflow skill whenever the user wants to build or update a full page, screen, or view in Figma from code or a description. Discovers design system components, variables, and styles via search_design_system, imports them, and assembles screens incrementally section-by-section using design system tokens instead of hardcoded values.",
+    "meaning": "สกิลสำหรับสร้างหรืออัปเดตหน้าจอใน Figma จากโค้ด/คำอธิบายแบบครบส่วน โดยอิง design tokens และส่วนประกอบในระบบดีไซน์.",
+    "example": "$figma-generate-design create landing page design from this app",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "figma-generate-library",
+    "description": "Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together.",
+    "meaning": "สกิลสำหรับสร้างหรือยกระดับไลบรารี Design System ใน Figma ทั้ง token, component, theming และเอกสารพื้นฐาน.",
+    "example": "$figma-generate-library build tokenized component library in Figma",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "figma-implement-design",
+    "description": "Translates Figma designs into production-ready application code with 1:1 visual fidelity. Use when implementing UI code from Figma files, when user mentions \"implement design\", \"generate code\", \"implement component\", provides Figma URLs, or asks to build components matching Figma specs. For Figma canvas writes via `use_figma`, use `figma-use`.",
+    "meaning": "สกิลสำหรับแปลงดีไซน์จาก Figma เป็นโค้ดจริงที่ตรงภาพ 1:1 เหมาะกับงาน implement UI จากไฟล์ดีไซน์.",
+    "example": "$figma-implement-design implement this Figma screen in code",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "figma-use",
+    "description": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping it causes common, hard-to-debug failures. Trigger whenever the user wants to perform a write action or a unique read action that requires JavaScript execution in the Figma file context — e.g. create/edit/delete nodes, set up variables or tokens, build components and variants, modify auto-layout or fills, bind variables to properties, or inspect file structure programmatically.",
+    "meaning": "สกิลบังคับที่ต้องเรียกก่อนใช้งานคำสั่งเขียนลง Figma (`use_figma`) เพื่อเลี่ยงข้อผิดพลาดและทำงานแก้ไข canvas ได้ถูกต้อง.",
+    "example": "$figma-use prepare write actions before editing the Figma canvas",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "gh-address-comments",
+    "description": "Help address review/issue comments on the open GitHub PR for the current branch using gh CLI; verify gh auth first and prompt the user to authenticate if not logged in.",
+    "meaning": "สกิลสำหรับจัดการคอมเมนต์รีวิวใน GitHub PR ปัจจุบันผ่าน gh CLI โดยตรวจสอบสถานะการล็อกอินก่อนดำเนินการ.",
+    "example": "$gh-address-comments resolve all open review comments on this PR",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "gh-fix-ci",
+    "description": "Use when a user asks to debug or fix failing GitHub PR checks that run in GitHub Actions; use `gh` to inspect checks and logs, summarize failure context, draft a fix plan, and implement only after explicit approval. Treat external providers (for example Buildkite) as out of scope and report only the details URL.",
+    "meaning": "สกิลสำหรับวิเคราะห์และแก้ CI ที่ล้มใน GitHub Actions โดยอ่านเช็กและ log, สรุปปัญหา และเสนอแผนแก้ก่อนลงมือ.",
+    "example": "$gh-fix-ci investigate and fix failing GitHub Actions checks",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "hatch-pet",
+    "description": "Create, repair, validate, visually QA, and package Codex-compatible animated pets and pet spritesheets from character art, generated images, company or prospect brand cues, or visual references. Use when a user wants a lightweight-worker Codex pet workflow, a non-pixel custom pet style, a prospect or company mascot pet, or a full 8x9 animated pet atlas with transparent unused cells, QA contact sheets, and pet.json packaging. This skill composes the installed $imagegen system skill for visual generation and uses bundled scripts for deterministic spritesheet assembly.",
+    "meaning": "สกิลสำหรับสร้าง/ซ่อม/ตรวจคุณภาพและแพ็กสไปรต์แอนิเมชัน pet ของ Codex จากภาพต้นทางหรือแบรนด์รีเฟอเรนซ์.",
+    "example": "$hatch-pet generate an animated mascot sprite sheet",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "jupyter-notebook",
+    "description": "Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`) for experiments, explorations, or tutorials; prefer the bundled templates and run the helper script `new_notebook.py` to generate a clean starting notebook.",
+    "meaning": "สกิลสำหรับสร้างและแก้ไขไฟล์ Jupyter Notebook (.ipynb) พร้อมเทมเพลตเริ่มต้นสำหรับงานทดลองหรือวิเคราะห์ข้อมูล.",
+    "example": "$jupyter-notebook create a starter notebook for EDA",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "linear",
+    "description": "Manage issues, projects & team workflows in Linear. Use when the user wants to read, create or updates tickets in Linear.",
+    "meaning": "สกิลสำหรับจัดการงานใน Linear เช่น อ่าน สร้าง และอัปเดต issue หรือ workflow ของทีม.",
+    "example": "$linear create and assign a bug ticket for this issue",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "migrate-to-codex",
+    "description": "Migrate supported instruction files, skills, agents, and MCP config into Codex project and global files.",
+    "meaning": "สกิลสำหรับย้ายไฟล์คำสั่ง skills agents และการตั้งค่า MCP ที่รองรับ มาอยู่ในรูปแบบ Codex.",
+    "example": "$migrate-to-codex migrate legacy agent configs to Codex format",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "netlify-deploy",
+    "description": "Deploy web projects to Netlify using the Netlify CLI (`npx netlify`). Use when the user asks to deploy, host, publish, or link a site/repo on Netlify, including preview and production deploys.",
+    "meaning": "สกิลสำหรับ deploy เว็บขึ้น Netlify ผ่าน CLI รวมทั้ง preview และ production deployment.",
+    "example": "$netlify-deploy publish this static site to production",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "notion-knowledge-capture",
+    "description": "Capture conversations and decisions into structured Notion pages; use when turning chats/notes into wiki entries, how-tos, decisions, or FAQs with proper linking.",
+    "meaning": "สกิลสำหรับเก็บความรู้จากบทสนทนา/การตัดสินใจลง Notion ให้เป็นโครงสร้าง wiki, how-to, FAQ และลิงก์เชื่อมโยง.",
+    "example": "$notion-knowledge-capture save this discussion as a Notion knowledge page",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "notion-meeting-intelligence",
+    "description": "Prepare meeting materials with Notion context and Codex research; use when gathering context, drafting agendas/pre-reads, and tailoring materials to attendees.",
+    "meaning": "สกิลสำหรับเตรียมเนื้อหาประชุมจากบริบท Notion เช่น agenda, pre-read และข้อมูลที่ปรับตามผู้เข้าร่วม.",
+    "example": "$notion-meeting-intelligence prepare agenda and pre-read for tomorrow meeting",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "notion-research-documentation",
+    "description": "Research across Notion and synthesize into structured documentation; use when gathering info from multiple Notion sources to produce briefs, comparisons, or reports with citations.",
+    "meaning": "สกิลสำหรับค้นคว้าจากหลายแหล่งใน Notion แล้วสังเคราะห์เป็นเอกสารรายงานหรือเปรียบเทียบแบบมีแหล่งอ้างอิง.",
+    "example": "$notion-research-documentation compile a comparison report from Notion sources",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "notion-spec-to-implementation",
+    "description": "Turn Notion specs into implementation plans, tasks, and progress tracking; use when implementing PRDs/feature specs and creating Notion plans + tasks from them.",
+    "meaning": "สกิลสำหรับแปลงสเปก/PRD ใน Notion ไปเป็นแผนลงมือทำ งานย่อย และการติดตามความคืบหน้า.",
+    "example": "$notion-spec-to-implementation break this PRD into implementation tasks",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "openai-docs",
+    "description": "Use when the user asks how to build with OpenAI products or APIs, asks about Codex itself or choosing Codex surfaces, needs up-to-date official documentation with citations, help choosing the latest model for a use case, or model upgrade and prompt-upgrade guidance; use OpenAI docs MCP tools for non-Codex docs questions, use the Codex manual helper first for broad Codex self-knowledge, and restrict fallback browsing to official OpenAI domains.",
+    "meaning": "สกิลสำหรับอ้างอิงเอกสารทางการ OpenAI ล่าสุด เพื่อช่วยตอบคำถามการใช้งานผลิตภัณฑ์/API และการเลือกโมเดลได้แม่นยำ.",
+    "example": "$openai-docs find the latest official guidance for this API question",
+    "category": "System Skills"
+  },
+  {
+    "name": "pdf",
+    "description": "Use when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer visual checks by rendering pages (Poppler) and use Python tools such as `reportlab`, `pdfplumber`, and `pypdf` for generation and extraction.",
+    "meaning": "สกิลสำหรับอ่าน สร้าง และรีวิวไฟล์ PDF โดยคำนึงถึงการเรนเดอร์และเลย์เอาต์ พร้อมเครื่องมือสกัด/สร้างข้อมูลที่เหมาะสม.",
+    "example": "$pdf extract text and summarize this PDF file",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "playwright",
+    "description": "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script.",
+    "meaning": "สกิลสำหรับสั่งงานเบราว์เซอร์จริงแบบอัตโนมัติจากเทอร์มินัล เช่น ทดสอบฟอร์ม จับภาพ ดึงข้อมูล และดีบัก UI flow.",
+    "example": "$playwright run an end-to-end checkout flow test",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "playwright-interactive",
+    "description": "Persistent browser and Electron interaction through `js_repl` for fast iterative UI debugging.",
+    "meaning": "สกิลสำหรับโต้ตอบกับเบราว์เซอร์หรือ Electron แบบค้างสถานะผ่าน `js_repl` เพื่อดีบัก UI แบบวนรอบได้รวดเร็ว.",
+    "example": "$playwright-interactive debug this UI flow in a persistent browser session",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "render-deploy",
+    "description": "Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user wants to deploy, host, publish, or set up their application on Render's cloud platform.",
+    "meaning": "สกิลสำหรับ deploy แอปขึ้น Render โดยวิเคราะห์โค้ด สร้าง render.yaml blueprint และให้ลิงก์หน้า dashboard ที่เกี่ยวข้อง.",
+    "example": "$render-deploy create render.yaml and deploy this service",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "screenshot",
+    "description": "Use when the user explicitly asks for a desktop or system screenshot (full screen, specific app or window, or a pixel region), or when tool-specific capture capabilities are unavailable and an OS-level capture is needed.",
+    "meaning": "สกิลสำหรับจับภาพหน้าจอระดับระบบ (ทั้งจอ/เฉพาะหน้าต่าง/เฉพาะพื้นที่) เมื่อผู้ใช้ต้องการ screenshot โดยตรง.",
+    "example": "$screenshot capture the current app window",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "security-best-practices",
+    "description": "Perform language and framework specific security best-practice reviews and suggest improvements. Trigger only when the user explicitly requests security best practices guidance, a security review/report, or secure-by-default coding help. Trigger only for supported languages (python, javascript/typescript, go). Do not trigger for general code review, debugging, or non-security tasks.",
+    "meaning": "สกิลสำหรับรีวิวความปลอดภัยตามภาษาและเฟรมเวิร์ก พร้อมข้อเสนอแนะเชิง secure-by-default สำหรับงานที่ขอด้าน security โดยเฉพาะ.",
+    "example": "$security-best-practices review this TypeScript API for security gaps",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "security-ownership-map",
+    "description": "Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export CSV/JSON for graph databases and visualization. Trigger only when the user explicitly wants a security-oriented ownership or bus-factor analysis grounded in git history (for example: orphaned sensitive code, security maintainers, CODEOWNERS reality checks for risk, sensitive hotspots, or ownership clusters). Do not trigger for general maintainer lists or non-security ownership questions.",
+    "meaning": "สกิลสำหรับวิเคราะห์ประวัติ git เพื่อทำแผนที่ ownership ด้าน security คำนวณ bus factor และจุดเสี่ยงจากโค้ดอ่อนไหว.",
+    "example": "$security-ownership-map generate ownership risk map from git history",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "security-threat-model",
+    "description": "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or perform AppSec threat modeling. Do not trigger for general architecture summaries, code review, or non-security design work.",
+    "meaning": "สกิลสำหรับทำ threat model จากโค้ดจริง ระบุ trust boundary, สินทรัพย์, เส้นทางโจมตี และแนวทางลดความเสี่ยงแบบย่อ.",
+    "example": "$security-threat-model create a threat model for this repository",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "sentry",
+    "description": "Use when the user asks to inspect Sentry issues or events, summarize recent production errors, or pull basic Sentry health data via the Sentry CLI; perform read-only queries using the `sentry` command.",
+    "meaning": "สกิลสำหรับอ่านข้อมูลปัญหาจาก Sentry เช่น issues/events และสรุปข้อผิดพลาดโปรดักชันผ่าน Sentry CLI แบบ read-only.",
+    "example": "$sentry summarize top production errors from the last 7 days",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "speech",
+    "description": "Use when the user asks for text-to-speech narration or voiceover, accessibility reads, audio prompts, or batch speech generation via the OpenAI Audio API; run the bundled CLI (`scripts/text_to_speech.py`) with built-in voices and require `OPENAI_API_KEY` for live calls. Custom voice creation is out of scope.",
+    "meaning": "สกิลสำหรับแปลงข้อความเป็นเสียง (Text-to-Speech) ผ่าน OpenAI Audio API รองรับงานพากย์ เสียงอ่าน และ batch generation.",
+    "example": "$speech convert this script to narration audio",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "transcribe",
+    "description": "Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe speech from audio/video, extract text from recordings, or label speakers in interviews or meetings.",
+    "meaning": "สกิลสำหรับถอดเสียงไฟล์ audio/video เป็นข้อความ พร้อมตัวเลือกแยกผู้พูดและใส่ speaker hint.",
+    "example": "$transcribe transcribe this meeting recording with speaker labels",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "vercel-deploy",
+    "description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+    "meaning": "สกิลสำหรับ deploy เว็บไซต์หรือแอปขึ้น Vercel ทั้ง production และ preview ตามคำขอของผู้ใช้.",
+    "example": "$vercel-deploy deploy this app and return the preview URL",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "winui-app",
+    "description": "Bootstrap, develop, and design modern WinUI 3 desktop applications with C# and the Windows App SDK using official Microsoft guidance, WinUI Gallery patterns, Windows App SDK samples, and CommunityToolkit components. Use when creating a brand new app, preparing a machine for WinUI, reviewing, refactoring, planning, troubleshooting, environment-checking, or setting up WinUI 3 XAML, controls, navigation, windowing, theming, accessibility, responsiveness, performance, deployment, or related Windows app design and development work.",
+    "meaning": "สกิลสำหรับเริ่มต้นและพัฒนาแอปเดสก์ท็อป WinUI 3 ด้วย C#/Windows App SDK ครอบคลุม UI, navigation, theming และ deployment.",
+    "example": "$winui-app scaffold a new WinUI 3 desktop project",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "yeet",
+    "description": "Use only when the user explicitly asks to stage, commit, push, and open a GitHub pull request in one flow using the GitHub CLI (`gh`).",
+    "meaning": "สกิลสำหรับทำ flow GitHub แบบรวดเดียว: stage, commit, push และเปิด PR ผ่าน gh CLI เมื่อผู้ใช้ร้องขอโดยตรง.",
+    "example": "$yeet stage commit push and open a PR for this branch",
+    "category": "Codex Skills"
+  },
+  {
+    "name": "tc-efd-data-flow",
+    "description": "Generates a detailed Mermaid data-flow diagram from a program specification.",
+    "meaning": "สกิลสำหรับสร้างแผนภาพ Mermaid แบบ data-flow อย่างละเอียดจากเอกสารสเปกโปรแกรม.",
+    "example": "$tc-efd-data-flow generate data flow diagram from this specification doc",
+    "category": "User-Created Skills"
+  },
+  {
+    "name": "tc-plsql-data-flow",
+    "description": "Generates a high-level Mermaid data-flow diagram from an Oracle PL/SQL package.",
+    "meaning": "สกิลสำหรับสร้างแผนภาพ Mermaid แบบ data-flow ระดับสูงจาก Oracle PL/SQL package.",
+    "example": "$tc-plsql-data-flow generate package-level data flow for this PL/SQL source",
+    "category": "User-Created Skills"
+  },
+  {
+    "name": "tc-plsql-er-diagram",
+    "description": "Generates a Mermaid ER diagram showing tables, fields, data types, and relationships.",
+    "meaning": "สกิลสำหรับสร้างแผนภาพ Mermaid ER เพื่อแสดงตาราง ฟิลด์ ชนิดข้อมูล และความสัมพันธ์.",
+    "example": "$tc-plsql-er-diagram generate ER diagram for these Oracle tables",
+    "category": "User-Created Skills"
+  },
+  {
+    "name": "tc-plsql-object-list",
+    "description": "Lists the tables and views referenced by an Oracle PL/SQL package.",
+    "meaning": "สกิลสำหรับดึงรายการตารางและวิวที่ถูกอ้างอิงภายใน Oracle PL/SQL package.",
+    "example": "$tc-plsql-object-list list all objects in the package",
+    "category": "User-Created Skills"
+  },
+  {
+    "name": "tc-plsql-program-logic",
+    "description": "Generates business-level pseudocode showing the program’s main processing logic.",
+    "meaning": "สกิลสำหรับสร้าง pseudocode ระดับธุรกิจเพื่ออธิบายลอจิกการประมวลผลหลักของโปรแกรม.",
+    "example": "$tc-plsql-program-logic generate business logic pseudocode for this package",
+    "category": "User-Created Skills"
   }
 ];
 
-const sidebar = document.getElementById("sidebar");
-const detail = document.getElementById("detail");
+const sidebar = document.getElementById('sidebar');
+const detail = document.getElementById('detail');
+const searchInput = document.getElementById('skillSearch');
+const skillCount = document.getElementById('skillCount');
 
-function renderDetail(skill, groupName) {
-  detail.innerHTML = `
-    <h2 class="skill-name">${skill.name}</h2>
-    <div class="meta-row">
-      <span class="badge">${groupName}</span>
-      <span class="badge">Codex Skill</span>
-    </div>
-    <article class="block">
-      <h3>Description</h3>
-      <p>${skill.description}</p>
-    </article>
-    <article class="block">
-      <h3>How to Invoke</h3>
-      <code class="invoke">${skill.invoke}</code>
-    </article>
-  `;
+function setCount(list) {
+  skillCount.textContent = `${list.length} skills`;
 }
 
-function buildMenu() {
-  if (!sidebar || !detail) {
-    return;
-  }
+function renderDetail(skill) {
+  detail.innerHTML = '';
 
-  let firstButton = null;
-  groups.forEach((group) => {
-    const section = document.createElement("section");
-    section.className = "group";
+  const title = document.createElement('h2');
+  title.className = 'skill-name';
+  title.textContent = skill.name;
 
-    const title = document.createElement("h3");
-    title.className = "group-title";
-    title.textContent = group.name;
-    section.appendChild(title);
+  const metaRow = document.createElement('div');
+  metaRow.className = 'meta-row';
 
-    group.items.forEach((skill) => {
-      const button = document.createElement("button");
-      button.className = "skill-btn";
-      button.type = "button";
-      button.textContent = skill.name;
+  const categoryBadge = document.createElement('span');
+  categoryBadge.className = 'badge';
+  categoryBadge.textContent = skill.category;
+  metaRow.appendChild(categoryBadge);
 
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".skill-btn").forEach((node) => node.classList.remove("active"));
-        button.classList.add("active");
-        renderDetail(skill, group.name);
-      });
+  const blocks = [
+    ['Skill Name', skill.name || '-'],
+    ['Description', skill.description || '-'],
+    ['Meaning', skill.meaning || '-'],
+    ['Example', skill.example || '-'],
+  ];
 
-      if (!firstButton) {
-        firstButton = button;
-        button.classList.add("active");
-        renderDetail(skill, group.name);
-      }
+  detail.appendChild(title);
+  detail.appendChild(metaRow);
 
-      section.appendChild(button);
-    });
+  blocks.forEach(([label, value]) => {
+    const box = document.createElement('article');
+    box.className = 'block';
 
-    sidebar.appendChild(section);
+    const h = document.createElement('h3');
+    h.textContent = label;
+
+    const p = document.createElement(label === 'Example' ? 'code' : 'p');
+    if (label === 'Example') p.className = 'invoke';
+    p.textContent = value;
+
+    box.appendChild(h);
+    box.appendChild(p);
+    detail.appendChild(box);
   });
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", buildMenu);
+function renderMenu(list) {
+  sidebar.innerHTML = '';
+  setCount(list);
+
+  if (!list.length) {
+    const empty = document.createElement('p');
+    empty.className = 'hint';
+    empty.textContent = 'No skills match your search.';
+    sidebar.appendChild(empty);
+    return;
+  }
+
+  let selectedButton = null;
+
+  list.forEach((skill, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'skill-btn';
+    button.textContent = skill.name;
+
+    button.addEventListener('click', () => {
+      if (selectedButton) selectedButton.classList.remove('active');
+      selectedButton = button;
+      selectedButton.classList.add('active');
+      renderDetail(skill);
+    });
+
+    sidebar.appendChild(button);
+
+    if (index === 0) {
+      selectedButton = button;
+      button.classList.add('active');
+      renderDetail(skill);
+    }
+  });
+}
+
+function initialize() {
+  const skillsFromFile = [...skills];
+  renderMenu(skillsFromFile);
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    const filtered = skillsFromFile.filter((item) =>
+      item.name.toLowerCase().includes(q) ||
+      item.description.toLowerCase().includes(q) ||
+      item.meaning.toLowerCase().includes(q)
+    );
+    renderMenu(filtered);
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initialize);
 } else {
-  buildMenu();
+  initialize();
 }
