@@ -3,63 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Project | Codex Workspace</title>
+    <title>Codex Skill Navigator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="grain"></div>
-    <header class="site-header">
-      <a class="brand" href="index.html">My_Project</a>
-      <nav>
-        <a class="nav-link active" href="index.html">Home</a>
-        <a class="nav-link" href="skills.html">Codex Skills</a>
-      </nav>
+    <div class="bg-glow"></div>
+    <header class="topbar">
+      <h1>Codex Skill Navigator</h1>
+      <p>Click a skill from the left panel to view full details.</p>
     </header>
 
-    <main class="hero reveal">
-      <p class="eyebrow">AI-Powered Workspace</p>
-      <h1>Build faster with Codex-ready pages.</h1>
-      <p class="lead">
-        This homepage is designed as a launchpad for your repository. It links
-        to a dedicated page that lists all available Codex skills in this
-        environment.
-      </p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="skills.html">Explore Skills</a>
-        <a class="btn btn-ghost" href="https://github.com/ThanatSuk/My_Project" target="_blank" rel="noreferrer"
-          >View Repository</a
-        >
-      </div>
+    <main class="layout">
+      <aside class="sidebar" id="sidebar"></aside>
+      <section class="detail" id="detail">
+        <p class="hint">Select any skill from the left menu.</p>
+      </section>
     </main>
-
-    <section class="cards reveal">
-      <article class="card">
-        <h2>Purpose</h2>
-        <p>
-          A clean starting point for showcasing your Codex usage, tools, and
-          workflows.
-        </p>
-      </article>
-      <article class="card">
-        <h2>Stack</h2>
-        <p>
-          Static HTML + CSS + JavaScript. Lightweight, fast, and easy to host
-          on GitHub Pages.
-        </p>
-      </article>
-      <article class="card">
-        <h2>Next Move</h2>
-        <p>
-          Add project details, demos, and links to automation scripts or docs.
-        </p>
-      </article>
-    </section>
 
     <script src="script.js"></script>
   </body>
