@@ -373,32 +373,48 @@ function renderMenu(list) {
   }
 
   let selectedButton = null;
+  const groupOrder = ['System Skills', 'Codex Skills', 'User-Created Skills'];
 
-  list.forEach((skill, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'skill-btn';
-    button.textContent = skill.name;
+  groupOrder.forEach((groupName) => {
+    const groupItems = list.filter((item) => item.category === groupName);
+    if (!groupItems.length) return;
 
-    button.addEventListener('click', () => {
-      if (selectedButton) selectedButton.classList.remove('active');
-      selectedButton = button;
-      selectedButton.classList.add('active');
-      renderDetail(skill);
+    const section = document.createElement('section');
+    section.className = 'group';
+
+    const title = document.createElement('h3');
+    title.className = 'group-title';
+    title.textContent = groupName;
+    section.appendChild(title);
+
+    groupItems.forEach((skill) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'skill-btn';
+      button.textContent = skill.name;
+
+      button.addEventListener('click', () => {
+        if (selectedButton) selectedButton.classList.remove('active');
+        selectedButton = button;
+        selectedButton.classList.add('active');
+        renderDetail(skill);
+      });
+
+      section.appendChild(button);
+
+      if (!selectedButton) {
+        selectedButton = button;
+        button.classList.add('active');
+        renderDetail(skill);
+      }
     });
 
-    sidebar.appendChild(button);
-
-    if (index === 0) {
-      selectedButton = button;
-      button.classList.add('active');
-      renderDetail(skill);
-    }
+    sidebar.appendChild(section);
   });
 }
 
 function initialize() {
-  const skillsFromFile = [...skills];
+  const skillsFromFile = [...skills].sort((a, b) => a.name.localeCompare(b.name));
   renderMenu(skillsFromFile);
 
   searchInput.addEventListener('input', () => {
