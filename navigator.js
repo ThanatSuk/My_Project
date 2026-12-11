@@ -445,17 +445,37 @@ function createSkillMarkdown(skill) {
   return parts.join('\n');
 }
 
-function downloadSkillMarkdown(skill) {
-  const md = createSkillMarkdown(skill);
-  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+function downloadBlob(blob, fileName) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${toSafeFileName(skill.name)}-SKILL.md`;
+  a.download = fileName;
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+}
+
+function downloadSkillMarkdown(skill) {
+  const md = createSkillMarkdown(skill);
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  downloadBlob(blob, `${toSafeFileName(skill.name)}-SKILL.md`);
+}
+
+async function downloadSkillPackage(skill) {
+  const folderName = toSafeFileName(skill.name);
+  const markdown = createSkillMarkdown(skill);
+
+  if (!window.JSZip) {
+    // Fallback to plain markdown if JSZip CDN is blocked.
+    downloadSkillMarkdown(skill);
+    return;
+  }
+
+  const zip = new JSZip();
+  zip.folder(folderName).file('SKILL.md', markdown);
+  const zippedBlob = await zip.generateAsync({ type: 'blob' });
+  downloadBlob(zippedBlob, `${folderName}.zip`);
 }
 
 function renderDetail(skill) {
@@ -505,8 +525,10 @@ function renderDetail(skill) {
   const downloadBtn = document.createElement('button');
   downloadBtn.type = 'button';
   downloadBtn.className = 'tool-btn';
-  downloadBtn.textContent = 'Download SKILL.md';
-  downloadBtn.addEventListener('click', () => downloadSkillMarkdown(skill));
+  downloadBtn.textContent = 'Download Skill Folder';
+  downloadBtn.addEventListener('click', () => {
+    downloadSkillPackage(skill).catch(() => downloadSkillMarkdown(skill));
+  });
 
   actions.appendChild(downloadBtn);
   detail.appendChild(actions);
