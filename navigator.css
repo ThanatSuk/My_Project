@@ -267,6 +267,13 @@ body {
   color: #0b3e52;
 }
 
+.detail-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 920px) {
   .layout {
     grid-template-columns: 1fr;

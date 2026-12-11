@@ -427,6 +427,56 @@ function setCount(list) {
   skillCount.textContent = `${list.length} skills`;
 }
 
+function toSafeFileName(name) {
+  const safe = String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return safe || 'skill';
+}
+
+function createSkillMarkdown(skill) {
+  const description = String(skill.description || '').trim();
+  const meaning = String(skill.meaning || '').trim();
+  const example = String(skill.example || '').trim();
+
+  const descLines = description
+    ? description.split(/\r?\n/).map((line) => `  ${line}`)
+    : ['  No description provided'];
+
+  const parts = [
+    '---',
+    `name: "${String(skill.name || '').replace(/"/g, '\\"')}"`,
+    'description: |-',
+    ...descLines,
+    '---',
+    '',
+    `# ${skill.name || 'skill'}`,
+    '',
+    '## Meaning',
+    meaning || '-',
+    '',
+    '## Example',
+    example ? `\`${example}\`` : '-',
+    ''
+  ];
+
+  return parts.join('\n');
+}
+
+function downloadSkillMarkdown(skill) {
+  const md = createSkillMarkdown(skill);
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${toSafeFileName(skill.name)}-SKILL.md`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
 function renderDetail(skill) {
   detail.innerHTML = '';
 
@@ -467,6 +517,18 @@ function renderDetail(skill) {
     box.appendChild(p);
     detail.appendChild(box);
   });
+
+  const actions = document.createElement('div');
+  actions.className = 'detail-actions';
+
+  const downloadBtn = document.createElement('button');
+  downloadBtn.type = 'button';
+  downloadBtn.className = 'tool-btn';
+  downloadBtn.textContent = 'Download SKILL.md';
+  downloadBtn.addEventListener('click', () => downloadSkillMarkdown(skill));
+
+  actions.appendChild(downloadBtn);
+  detail.appendChild(actions);
 }
 
 function renderMenu(list) {
