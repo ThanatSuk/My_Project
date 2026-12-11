@@ -17,6 +17,12 @@
     <header class="topbar">
       <h1>Codex Skill Navigator</h1>
       <p>Data source: <code>skill-installer-list.xlsx</code>. Click a skill to view details.</p>
+      <div class="data-tools">
+        <input id="skillFileInput" class="file-input" type="file" accept=".xlsx,.xls" />
+        <button id="loadSkillBtn" class="tool-btn" type="button">Load Skill File</button>
+        <button id="downloadSkillBtn" class="tool-btn secondary" type="button">Download Skills</button>
+        <span id="fileStatus" class="file-status">Using embedded data</span>
+      </div>
     </header>
 
     <main class="layout">
@@ -32,6 +38,7 @@
       </section>
     </main>
 
-    <script src="navigator.js?v=5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="navigator.js?v=6"></script>
   </body>
 </html>
