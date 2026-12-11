@@ -383,21 +383,8 @@ const sidebar = document.getElementById('sidebar');
 const detail = document.getElementById('detail');
 const searchInput = document.getElementById('skillSearch');
 const skillCount = document.getElementById('skillCount');
-const skillFileInput = document.getElementById('skillFileInput');
-const loadSkillBtn = document.getElementById('loadSkillBtn');
-const downloadSkillBtn = document.getElementById('downloadSkillBtn');
-const fileStatus = document.getElementById('fileStatus');
 
 const GROUP_ORDER = ['System Skills', 'Codex Skills', 'User-Created Skills'];
-const SYSTEM_SKILL_NAMES = new Set([
-  'create-statusline',
-  'imagegen',
-  'match-settings-to-the-task',
-  'openai-docs',
-  'review-agent',
-  'skill-creator',
-  'skill-installer'
-]);
 
 let currentSkills = [];
 
@@ -415,12 +402,6 @@ function sortSkills(list) {
   return [...list].sort((a, b) =>
     a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
   );
-}
-
-function setStatus(message, tone = '') {
-  if (!fileStatus) return;
-  fileStatus.textContent = message;
-  fileStatus.className = `file-status${tone ? ` ${tone}` : ''}`;
 }
 
 function setCount(list) {
@@ -582,71 +563,6 @@ function renderMenu(list) {
   });
 }
 
-function categoryForSkill(name, description, group) {
-  const n = String(name || '').trim().toLowerCase();
-  const d = String(description || '').trim().toLowerCase();
-  const g = String(group || '').trim().toLowerCase();
-
-  if (g === 'system') return 'System Skills';
-  if (g === 'tc') return 'User-Created Skills';
-
-  if (SYSTEM_SKILL_NAMES.has(n)) {
-    if (n === 'openai-docs') return d.startsWith('api first-timers') ? 'System Skills' : 'Codex Skills';
-    return 'System Skills';
-  }
-
-  if (n.startsWith('tc-') || n === 'youtube-download-mp4') return 'User-Created Skills';
-  return 'Codex Skills';
-}
-
-function groupFromCategory(category) {
-  if (category === 'System Skills') return 'system';
-  if (category === 'User-Created Skills') return 'tc';
-  return 'codex';
-}
-
-function normalizeHeaderRow(row) {
-  const normalized = {};
-  Object.entries(row || {}).forEach(([k, v]) => {
-    normalized[String(k).trim().toLowerCase()] = v;
-  });
-  return normalized;
-}
-
-function parseSkillsFromWorkbook(workbook) {
-  const firstSheetName = workbook.SheetNames && workbook.SheetNames[0];
-  if (!firstSheetName) return [];
-
-  const worksheet = workbook.Sheets[firstSheetName];
-  const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
-  const parsed = [];
-
-  rawRows.forEach((raw) => {
-    const row = normalizeHeaderRow(raw);
-    const name = String(row['skill name'] || row['name'] || '').trim();
-    if (!name) return;
-
-    const description = String(row['description'] || '').trim();
-    const meaning = String(row['meaning'] || '').trim();
-    let example = String(row['example'] || '').trim();
-    const group = String(row['group'] || '').trim();
-
-    if (example.toLowerCase().startsWith('example:')) {
-      example = example.split(':', 2)[1].trim();
-    }
-
-    parsed.push({
-      name,
-      description,
-      meaning,
-      example,
-      category: categoryForSkill(name, description, group)
-    });
-  });
-
-  return sortSkills(parsed.map(normalizeSkill));
-}
-
 function applySearchFilter() {
   const q = (searchInput?.value || '').trim().toLowerCase();
   const filtered = currentSkills.filter((item) =>
@@ -658,91 +574,11 @@ function applySearchFilter() {
   renderMenu(filtered);
 }
 
-async function loadSkillsFromSelectedFile() {
-  if (!window.XLSX) {
-    setStatus('XLSX library is not ready.', 'error');
-    return;
-  }
-
-  const file = skillFileInput?.files?.[0];
-  if (!file) {
-    setStatus('Please choose an .xlsx file first.', 'error');
-    return;
-  }
-
-  try {
-    const bytes = await file.arrayBuffer();
-    const workbook = XLSX.read(bytes, { type: 'array' });
-    const loadedSkills = parseSkillsFromWorkbook(workbook);
-    if (!loadedSkills.length) {
-      setStatus('No skill records found in this file.', 'error');
-      return;
-    }
-
-    currentSkills = loadedSkills;
-    applySearchFilter();
-    setStatus(`Loaded ${loadedSkills.length} skills from ${file.name}`, 'ok');
-  } catch (error) {
-    setStatus(`Failed to load file: ${error.message || error}`, 'error');
-  }
-}
-
-function downloadCurrentSkills() {
-  if (!window.XLSX) {
-    setStatus('XLSX library is not ready.', 'error');
-    return;
-  }
-  if (!currentSkills.length) {
-    setStatus('No skill data available to download.', 'error');
-    return;
-  }
-
-  const rows = currentSkills.map((item) => ({
-    Group: groupFromCategory(item.category),
-    'Skill Name': item.name || '',
-    Description: item.description || '',
-    Meaning: item.meaning || '',
-    Example: item.example || ''
-  }));
-
-  const worksheet = XLSX.utils.json_to_sheet(rows, {
-    header: ['Group', 'Skill Name', 'Description', 'Meaning', 'Example']
-  });
-  const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Skills');
-
-  const output = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
-  const blob = new Blob([output], {
-    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-  });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'skill-installer-list.download.xlsx';
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-
-  setStatus('Downloaded skill-installer-list.download.xlsx', 'ok');
-}
-
 function initialize() {
   currentSkills = sortSkills(skills.map(normalizeSkill));
   applySearchFilter();
 
   searchInput?.addEventListener('input', applySearchFilter);
-  loadSkillBtn?.addEventListener('click', loadSkillsFromSelectedFile);
-  downloadSkillBtn?.addEventListener('click', downloadCurrentSkills);
-
-  if (!window.XLSX) {
-    if (loadSkillBtn) loadSkillBtn.disabled = true;
-    if (downloadSkillBtn) downloadSkillBtn.disabled = true;
-    setStatus('XLSX library not found. Upload/Download is unavailable.', 'error');
-    return;
-  }
-
-  setStatus('Using embedded data');
 }
 
 if (document.readyState === 'loading') {
